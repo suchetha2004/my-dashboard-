@@ -1,0 +1,115 @@
+╔══════════════════════════════════════════════════════════╗
+║           MY LIFE DASHBOARD — SETUP GUIDE               ║
+║      Follow these steps in order. Takes ~20 min.        ║
+╚══════════════════════════════════════════════════════════╝
+
+You need to do 4 things:
+  A) Install Node.js on your computer
+  B) Create a free Neon database
+  C) Create a free Vercel account and deploy
+  D) Add your environment variables
+
+────────────────────────────────────────────────────────────
+A) INSTALL NODE.JS
+────────────────────────────────────────────────────────────
+
+1. Go to: https://nodejs.org
+2. Click the big green "LTS" download button
+3. Open the downloaded file and click through the installer
+4. When it's done, open Terminal (search "Terminal" in Spotlight)
+5. Type:  node -v
+   You should see something like:  v20.11.0
+   If you see a version number, Node.js is installed ✓
+
+────────────────────────────────────────────────────────────
+B) CREATE YOUR NEON DATABASE (free)
+────────────────────────────────────────────────────────────
+
+1. Go to: https://neon.tech
+2. Click "Sign Up" → sign up with Google or email
+3. Click "New Project", give it any name (e.g. "my-dashboard")
+4. Once created, click "Connection Details" on the dashboard
+5. You'll see a string that starts with:
+      postgresql://...
+   Copy the ENTIRE string — this is your DATABASE_URL
+6. Save it somewhere safe (like Notes) — you'll need it in step D
+
+────────────────────────────────────────────────────────────
+C) DEPLOY TO VERCEL
+────────────────────────────────────────────────────────────
+
+FIRST — push your code to GitHub:
+
+1. Go to https://github.com and sign up for a free account
+2. Click the "+" icon → "New repository"
+3. Name it "my-dashboard", leave everything else as-is, click Create
+4. GitHub will show you a page with setup commands.
+   Open Terminal on your Mac and run these commands one by one:
+
+   cd ~/Desktop
+   (drag the "dashboard-app" folder into the Terminal window
+    after typing "cd " — it will auto-fill the path, then press Enter)
+
+   Then run:
+   git init
+   git add .
+   git commit -m "first commit"
+   git branch -M main
+   git remote add origin https://github.com/YOUR_USERNAME/my-dashboard.git
+   git push -u origin main
+
+   (Replace YOUR_USERNAME with your actual GitHub username)
+
+NOW — deploy on Vercel:
+
+1. Go to: https://vercel.com
+2. Click "Sign Up" → "Continue with GitHub"
+3. Click "Add New Project"
+4. Find your "my-dashboard" repository and click "Import"
+5. Leave all settings as-is and click "Deploy"
+6. Wait about 1 minute — Vercel will build your app
+
+────────────────────────────────────────────────────────────
+D) ADD YOUR ENVIRONMENT VARIABLES
+────────────────────────────────────────────────────────────
+
+Your app needs to know your database URL. Here's how to add it:
+
+1. In your Vercel project, click "Settings" (top menu)
+2. Click "Environment Variables" (left sidebar)
+3. Add this variable:
+      Name:   DATABASE_URL
+      Value:  (paste the postgresql://... string from step B)
+   Click "Save"
+
+4. Go back to your project and click "Redeploy" → "Redeploy" again
+5. Once it finishes, click "Visit" to open your live dashboard!
+
+────────────────────────────────────────────────────────────
+✦  YOUR DASHBOARD IS LIVE!
+────────────────────────────────────────────────────────────
+
+Vercel gives you a URL like:  https://my-dashboard-abc123.vercel.app
+Bookmark it — that's your dashboard, accessible from any device.
+
+Your data saves automatically to Neon every time you make a change.
+Open it on your phone, your work computer, anywhere.
+
+For future updates: edit the files in dashboard-app/, then run:
+   git add .
+   git commit -m "updated dashboard"
+   git push
+Vercel will automatically redeploy within a minute.
+
+────────────────────────────────────────────────────────────
+STUCK? Common fixes:
+────────────────────────────────────────────────────────────
+
+• "command not found: git" → Install Xcode Command Line Tools:
+  Run:  xcode-select --install
+
+• Page loads but shows "Loading…" forever → Check that DATABASE_URL
+  is set correctly in Vercel Environment Variables and redeployed.
+
+• "Module not found" error → In Terminal, inside the dashboard-app
+  folder, run:  npm install

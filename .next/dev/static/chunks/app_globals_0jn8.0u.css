@@ -1,0 +1,101 @@
+@import "https://fonts.googleapis.com/css2?family=Satisfy&display=swap";
+/* [project]/app/globals.css [app-client] (css) */
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0c2e1e;
+  --bg2: #103525;
+  --card: #153d2b;
+  --border: #1c4d37;
+  --brown: #a8a490;
+  --brown2: #bab6a0;
+  --sage: #3a6840;
+  --sage2: #2a5432;
+  --pink: #b8e8a0;
+  --sand: #123020;
+  --text: #d0c8b4;
+  --text2: #8a9478;
+  --text3: #4e6050;
+  --green: #b8e8a0;
+  --red: #c85040;
+  --gold: #b89030;
+  --radius: 14px;
+  --shadow: 0 2px 20px #00000080;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-family: Georgia, serif;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+input, textarea, select {
+  font-family: inherit;
+}
+
+.save-dot {
+  background: var(--sage);
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  transition: background .3s;
+  display: inline-block;
+}
+
+.save-dot.saving {
+  background: var(--gold);
+  animation: 1s infinite pulse;
+}
+
+.save-dot.saved {
+  background: var(--green);
+}
+
+.save-dot.error {
+  background: var(--red);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: .4;
+  }
+}
+
+.confetti-particle {
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  animation: 1.2s ease-in forwards fall;
+  position: fixed;
+}
+
+@keyframes fall {
+  0% {
+    opacity: 1;
+    transform: translateY(0)rotate(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(180px)rotate(720deg);
+  }
+}
+
+/*# sourceMappingURL=app_globals_0jn8.0u.css.map*/
